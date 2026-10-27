@@ -99,3 +99,6 @@ yarn.lock
 
 #uv python
 .python-version
+docs/interactive/plots*
+docs/interactive/*.html
+docs/interactive/*.png
