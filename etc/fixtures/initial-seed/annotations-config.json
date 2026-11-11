@@ -1480,7 +1480,7 @@
     "annotation_source_type": "forge",
     "base_string_cache": true,
     "base_string": "{PROTVAR_HGVS_VARIANT_MAPPINGS_CACHE}",
-    "attribute": ".protvar_protein_api_reference_function_uri | .inputs[] | select ( .inputStr == \"{hgvs_variant} {protein}\").derivedGenomicVariants[].genes[] | select ( .ensg | contains (\"{Ensembl_Gene_Id}\")).isoforms[] | { protvar_protein_api_reference_function_uri: select( .accession == \"{uniprot_id}\").referenceFunctionUri }",
+    "attribute": ".protvar_protein_api_reference_function_uri | .inputs[] | select ( .inputStr == \"{hgvs_variant} {protein}\") | if has(\"derivedGenomicInputs\") then .derivedGenomicInputs[].mappings[] else .derivedGenomicVariants[] end | .genes[] | select ( .ensg | contains (\"{Ensembl_Gene_Id}\")).isoforms[] | { protvar_protein_api_reference_function_uri: select( .accession == \"{uniprot_id}\").referenceFunctionUri }",
     "dependencies": [
       "PROTVAR_HGVS_VARIANT_MAPPINGS_CACHE",
       "Ensembl_Gene_Id",
@@ -1620,7 +1620,7 @@
     "annotation_source_type": "forge",
     "base_string_cache": true,
     "base_string": "{UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE}",
-    "attribute": ".UniProt_Protein_Subcellular_Location_Topologies | .comments[] | select (.commentType == \"SUBCELLULAR LOCATION\").subcellularLocations | map({location: .location.value,topology: .topology.value}) | sort_by(.topology) | group_by(.topology) | map({topology: .[0].topology, locations: (map(.location) | unique | sort )}) | map(\"* \\(.topology): \" + (.locations | map(\" \\(.)\") | join(\", \"))) | { \"UniProt_Protein_Subcellular_Location_Topologies\": . }",
+    "attribute": ".UniProt_Protein_Subcellular_Location_Topologies | select(has(\"comments\")) | .comments[] | select (.commentType == \"SUBCELLULAR LOCATION\").subcellularLocations | map({location: .location.value,topology: .topology.value}) | sort_by(.topology) | group_by(.topology) | map({topology: .[0].topology, locations: (map(.location) | unique | sort )}) | map(\"* \\(.topology): \" + (.locations | map(\" \\(.)\") | join(\", \"))) | { \"UniProt_Protein_Subcellular_Location_Topologies\": . }",
     "dependencies": [
       "UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE"
     ],
@@ -1633,7 +1633,7 @@
     "annotation_source_type": "forge",
     "base_string_cache": true,
     "base_string": "{UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE}",
-    "attribute": ".IntAct_Protein_Gene_Interactions | .comments[] | select (.commentType == \"INTERACTION\") | [.interactions[].interactantTwo.geneName] | join(\", \") | { \"IntAct_Protein_Gene_Interactions\": . }",
+    "attribute": ".IntAct_Protein_Gene_Interactions | select(has(\"comments\")) | .comments[] | select (.commentType == \"INTERACTION\") | [.interactions[].interactantTwo.geneName] | join(\", \") | { \"IntAct_Protein_Gene_Interactions\": . }",
     "dependencies": [
       "UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE"
     ],
@@ -1658,7 +1658,7 @@
     "annotation_source_type": "forge",
     "base_string_cache": true,
     "base_string": "{UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE}",
-    "attribute": ".Protein_EBI_Interaction_Id | .comments[] | first(select (.commentType == \"INTERACTION\").interactions[] | select( .interactantOne.uniProtKBAccession == \"{uniprot_id}\" )).interactantOne.intActId | { Protein_EBI_Interaction_Id: . }",
+    "attribute": ".Protein_EBI_Interaction_Id | select(has(\"comments\")) | .comments[] | first(select (.commentType == \"INTERACTION\").interactions[] | select( .interactantOne.uniProtKBAccession == \"{uniprot_id}\" )).interactantOne.intActId | { Protein_EBI_Interaction_Id: . }",
     "dependencies": [
       "UNIPROT_PROTEIN_REFERENCE_FUNCTION_CALL_CACHE",
       "uniprot_id"
