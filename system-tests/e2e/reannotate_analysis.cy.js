@@ -1,6 +1,6 @@
 (Cypress.config('isInteractive') ? describe : describe.skip)('reannotate_analysis.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.visit('/');
   });
 

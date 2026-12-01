@@ -13,10 +13,6 @@
 // Cypress.Commands.add('login', (email, password) => { ... })
 //
 //
-Cypress.Commands.add('resetDatabase', () => {
-  return cy.exec(`docker compose exec -T rosalution-db mongosh /tmp/fixtures/seed.js`);
-});
-
 Cypress.Commands.add('login', (username) => {
   const sessionAlias = username;
 

@@ -3,3 +3,5 @@ allowBuilds:
 sideEffectsCache: false
 overrides:
   "brace-expansion": "^5.0.9"
+minimumReleaseAgeExclude:
+  - cypress@16.5.0

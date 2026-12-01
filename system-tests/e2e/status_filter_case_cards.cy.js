@@ -1,6 +1,6 @@
 describe('status_filter_case_cards.cy.js', () => {
   before(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
   });
   beforeEach(() => {
     cy.visit('/');

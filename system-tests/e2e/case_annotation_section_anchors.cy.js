@@ -1,6 +1,6 @@
 describe('case_annotation_display_transcripts.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.intercept('/rosalution/api/analysis/CPAM0002/summary').as('analysisSummaryLoad');
     cy.visit('analysis/CPAM0002/annotation/');
     cy.wait('@analysisSummaryLoad');

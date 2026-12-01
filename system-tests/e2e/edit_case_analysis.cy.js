@@ -1,6 +1,6 @@
 describe('edit_case_analysis.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.intercept('/rosalution/api/analysis/CPAM0002').as('analysisLoad');
     cy.visit('analysis/CPAM0002');
     cy.wait('@analysisLoad');

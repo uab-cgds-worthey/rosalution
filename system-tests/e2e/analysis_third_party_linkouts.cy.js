@@ -1,6 +1,6 @@
 describe('As a Clinical Analyst using Rosalution for analysis', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
   });
 
   it('should allow the user to access, add, and navigate to third party linkouts', () => {

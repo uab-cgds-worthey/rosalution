@@ -1,6 +1,6 @@
 (Cypress.config('isInteractive') ? describe : describe.skip)('import_new_analysis_failure.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.intercept('/rosalution/api/analysis/summary').as('summaryLoad');
     cy.visit('/');
     cy.wait('@summaryLoad');

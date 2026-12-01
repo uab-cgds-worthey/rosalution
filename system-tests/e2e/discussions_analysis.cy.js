@@ -1,6 +1,6 @@
 describe('discussions_analysis.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.fixture('section-image-1.jpg', {encoding: null}).as('sectionImageJpg');
     cy.fixture('section-evidence-1.pdf', {encoding: null}).as('sectionEvidencePdf');
     cy.visit('/analysis/CPAM0002#Discussion');

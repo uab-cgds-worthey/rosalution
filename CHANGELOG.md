@@ -40,6 +40,8 @@
 - Upgrade the frontend base image to nginx:1.31.3-alpine3.24.
 - Upgrade Traefik to 3.7.10 for local reverse-proxy deployments.
 - Upgrade GitHub Actions to the latest supported versions across all workflows.
+- Upgrade Cypress to 16.5.0 to avoid known bug with Chrome 158 causing system testing failures. Cypress
+  GitHub Action version tags minor & patch versions now for more granular version.
 
 ## 0.9.0
 

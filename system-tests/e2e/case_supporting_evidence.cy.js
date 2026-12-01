@@ -4,7 +4,7 @@ describe('analysis_attahments.cy.js', () => {
   const downloadsFolder = Cypress.config('downloadsFolder');
 
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.intercept('/rosalution/api/analysis/CPAM0002/attachment').as('attachmentOperation');
     cy.visit('analysis/CPAM0002#Attachments');
   });

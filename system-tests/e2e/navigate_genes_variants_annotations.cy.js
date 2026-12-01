@@ -1,6 +1,6 @@
 describe('drop_down_menu_genes_variants.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.visit('/');
     cy.get('[href="/rosalution/analysis/CPAM0047"]').click();
   });

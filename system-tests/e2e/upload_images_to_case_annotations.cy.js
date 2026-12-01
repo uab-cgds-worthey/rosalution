@@ -1,6 +1,6 @@
 describe('upload_images_to_case_annotations.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.fixture('section-image-1.jpg', {encoding: null}).as('sectionImage1');
     cy.fixture('section-image-2.png', {encoding: null}).as('sectionImage2');
     cy.intercept('/rosalution/api/analysis/CPAM0047/summary').as('analysisSummaryLoad');
