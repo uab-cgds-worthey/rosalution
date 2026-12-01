@@ -155,13 +155,7 @@ def fixture_get_dataset_manifest_config(analysis_collection_json):
         omic_unit_manifest = next(
             (omic_manifest for omic_manifest in analysis.manifest if omic_manifest['unit'] == omic_unit), None
         )
-        # print(omic_unit_manifest)
-        # print(dataset_name)
         dataset_manifest = next((item for item in omic_unit_manifest['manifest'] if dataset_name in item), None)
-        # print(dataset_manifest)
-        # print('why None but its printing?', dataset_manifest)
-        # print(dataset_manifest[dataset_name])
-        # print(dataset_manifest[dataset_name]['data_source'])
         dataset_config = {
             "data_set": dataset_name, "data_source": dataset_manifest[dataset_name]['data_source'],
             "version": dataset_manifest[dataset_name]['version']

@@ -15,10 +15,6 @@ class AnnotationConfigCollection:
         """Returns all annotation configurations"""
         return await self.collection.find().to_list()
 
-    async def find_by_data_set(self, dataset_name):
-        """Returns a data set source that matches by name"""
-        return await self.collection.findOne({"data_set": dataset_name})
-
     async def datasets_to_annotate_by_type(self, types):
         """gets dataset configurations according to the types"""
         configuration = await self.all()
