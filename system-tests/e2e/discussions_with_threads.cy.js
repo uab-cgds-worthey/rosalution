@@ -1,6 +1,6 @@
 describe('discussions_with_threads.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.fixture('section-image-1.jpg', {encoding: null}).as('sectionImage1');
     cy.fixture('section-evidence-1.pdf', {encoding: null}).as('sectionEvidence1');
     cy.intercept('/rosalution/api/analysis/CPAM0002').as('analysisLoad');

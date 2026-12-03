@@ -1,6 +1,6 @@
 describe('view_collapsible_case_information.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.visit('analysis/CPAM0002');
   });
 

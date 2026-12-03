@@ -1,6 +1,6 @@
 describe('attach analysis section images', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.fixture('section-image-1.jpg', {encoding: null}).as('sectionImage1');
     cy.fixture('section-image-2.png', {encoding: null}).as('sectionImage2');
     cy.login('vrr-prep');

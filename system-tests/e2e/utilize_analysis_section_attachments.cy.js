@@ -4,7 +4,7 @@ describe('Case Model System', () => {
   const downloadsFolder = Cypress.config('downloadsFolder');
 
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.login('vrr-prep');
     cy.intercept('/rosalution/api/analysis/CPAM0002').as('analysisLoad');
     cy.visit('analysis/CPAM0002');

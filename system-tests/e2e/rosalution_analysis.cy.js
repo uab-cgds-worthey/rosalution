@@ -1,6 +1,6 @@
 describe('As a Clinical Analyst using Rosalution for analysis', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.intercept('/rosalution/api/analysis/CPAM0002').as('analysisLoad');
     cy.visit('analysis/CPAM0002');
   });

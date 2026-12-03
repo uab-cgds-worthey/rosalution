@@ -1,6 +1,6 @@
 (Cypress.config('isInteractive') ? describe : describe.skip)('edit_case_analysis.cy.js', () => {
   beforeEach(() => {
-    cy.resetDatabase();
+    cy.task('resetDatabase');
     cy.viewport(1400, 900);
     cy.intercept('/rosalution/api/analysis/CPAM0002').as('analysisLoad');
     cy.visit('analysis/CPAM0002');
