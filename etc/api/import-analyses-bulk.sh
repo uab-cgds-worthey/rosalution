@@ -100,8 +100,7 @@ jq -c '.[]' "$import_json" | while read -r item; do
         -H "accept: multipart/form-data" \
         -H "Authorization: Bearer $AUTH_TOKEN" \
         -F phenotips_file=@- \
-        -o /dev/null
-        > /dev/null
+        -o /dev/null > /dev/null
     echo "Waiting 2 second before importing the next Analysis..."
     sleep 2s
 done
