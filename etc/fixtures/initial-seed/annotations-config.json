@@ -1823,13 +1823,8 @@
     "data_source": "ProtVar",
     "genomic_unit_type": "hgvs_variant",
     "annotation_source_type": "http",
-<<<<<<< HEAD
     "url": "https://www.ebi.ac.uk/ProtVar/api/mapping?q={hgvs_variant}%20{protein}&assembly=GRCh38",
     "attribute": "{PROTVAR_HGVS_VARIANT_MAPPINGS_CACHE: .}",
-=======
-    "url": "https://www.ebi.ac.uk/ProtVar/api/mapping?q={hgvs_variant}%20{protein}",
-    "attribute": "{PROTVAR_HGVS_VARIANT_MAPPINGS_CACHE: .content}",
->>>>>>> 44970b2 (Finalized basic operations and scripts to administrate inserting model systems to analyses; importing bulk analyses; and transforming analyses to rapid review)
     "dependencies": [
       "protein"
     ],
