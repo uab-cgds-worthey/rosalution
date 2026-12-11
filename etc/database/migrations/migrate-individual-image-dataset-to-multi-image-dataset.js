@@ -27,7 +27,7 @@ if (typeof databaseName === 'undefined') {
 db = db.getSiblingDB(databaseName);
 
 const annotationImageSections = [
-    'Gene Homology/Multi-Sequence allignment',
+    'Gene Homology/Multi-Sequence alignment',
     'Protein Expression',
     'Modelability',
     'Druggability'

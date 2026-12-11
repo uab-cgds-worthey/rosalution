@@ -11,7 +11,7 @@ usage() {
   echo " "
   echo "Imports a new Rosalution Analyses for each analysis import data in the JSON file."
   echo " "
-  echo "To gather the neccesary Rosalution API credentials, log in to the target"
+  echo "To gather the necessary Rosalution API credentials, log in to the target"
   echo "Rosalution installation to retrieve the Client ID and Client Secret credentials."
   echo "These are found by clicking on your username or visiting:"
   echo "<rosalution url>/rosalution/account"

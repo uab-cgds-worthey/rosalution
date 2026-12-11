@@ -92,7 +92,7 @@ try {
               value: newValues
             })
           })
-          print(`  - Migrateing image dataset for for pedigree...`)
+          print(`  - Migrating image dataset for for pedigree...`)
           section.content = updatedContent
          }
       } else if (section.header === 'Clinical History') { 
@@ -158,7 +158,7 @@ try {
         {'field': 'Existing Funding', 'value': [], type: 'section-text'},
       ]
     })
-    print(`  - Copyed sections from brief into Model Goals...`)
+    print(`  - Copied sections from brief into Model Goals...`)
 
     // update       
     db.analyses.update(

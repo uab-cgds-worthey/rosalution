@@ -46,7 +46,7 @@ done
 
 if [ "$annotation_configuration_filepath" = "" ]
 then
-  echo "Missing required paramater: -f annotation_configuration_filepath. Canceling update operation ..."
+  echo "Missing required parameter: -f annotation_configuration_filepath. Canceling update operation ..."
   echo ""
 
   usage

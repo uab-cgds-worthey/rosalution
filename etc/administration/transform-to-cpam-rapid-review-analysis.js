@@ -52,7 +52,7 @@ function doesFieldExist(section, fieldName) {
     return false;
 }
 
-print(`Converting ${rapidScreen}'s Analysis from Standard to Rapid Screening Analysis...`)
+print(`Converting ${rapidScreenAnalysis}'s Analysis from Standard to Rapid Screening Analysis...`)
 
 const fieldsToIncludeBySection = {
     'Brief': ['Nominator', 'Participant', 'Decision', 'Patient phenotype', 'Family history'],

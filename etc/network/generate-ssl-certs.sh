@@ -3,7 +3,7 @@
 # Uses mkcert to generate self-signed SSL/TLS certificates to allow Traefik to manage HTTPS
 # connections for a local deployment for Rosalution. Automatically installs the generated certificate
 # with the Chrome browser trust to let the browser know the certificate is valid and secure when
-# accessing local.rosalutin.cgds/rosalution.
+# accessing local.rosalution.cgds/rosalution.
 
 # Also creates the certificate directory path, default is ./etc/network/.certificates
 
