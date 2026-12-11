@@ -9,7 +9,7 @@ usage() {
   echo ""
   echo "  To re-annotate the Analysis in the target Rosalution installation the terminal environment must be sourced"
   echo "  using the 'rosalutionrc.sh' script in <rosalution>/etc/api with a user's 'ROSALUTION_CLIENT_ID' and"
-  echo "  'ROSALUTION_CLIENT_SECRET' Rosalution API credentials. 'ROSALUTION_BASE_URL' environment variable overides"
+  echo "  'ROSALUTION_CLIENT_SECRET' Rosalution API credentials. 'ROSALUTION_BASE_URL' environment variable overrides"
   echo "  the default base rosalution URL 'https://local.rosalution.cgds/rosalution'"
   echo " "
   echo "Please install jq for this script to work. https://stedolan.github.io/jq/"
@@ -69,12 +69,12 @@ analysis_found=$(echo "$reset_analysis_manifest" | jq .matchedCount)
 if [ "$analysis_found" -eq "1" ]; then
   echo "  ✔️  Rosalution Analysis: $2 - Manifest Reset"
 else
-  echo "  ❌ Rosalution Analysis: $2 not found in Roaslution's MongoDB 'rosalution_db' database in $DOCKER_CONTAINER"
+  echo "  ❌ Rosalution Analysis: $2 not found in Rosalution's MongoDB 'rosalution_db' database in $DOCKER_CONTAINER"
   echo "Script exit..."
   exit 2
 fi
 
 #########################################
-# Reannotate Analysis in Rosalution
+# Re-annotate Analysis in Rosalution
 #########################################
 ./annotate-analysis.sh "$ANALYSIS"

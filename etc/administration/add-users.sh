@@ -156,7 +156,7 @@ if $prompt_for_user; then
   projects_query="db.projects.find({}, { _id: { \$toString: \"\$_id\" }, name: 1 }).map( entry => entry.name + '(' + entry._id + ')')"
   projects_result=$(docker exec "$docker_container" mongosh "$database" --quiet --eval "'${projects_query}'" )
 
-  echo "Input in the upcomming prompts for add user information: "
+  echo "Input in the upcoming prompts for add user information: "
   echo "Full Name: "
   read -r name < /dev/tty
   echo "Username: "
