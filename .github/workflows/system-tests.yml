@@ -20,8 +20,7 @@ jobs:
         cache: 'pnpm'
         cache-dependency-path: system-tests/pnpm-lock.yaml
     - name: Running the setup.sh script
-      run: |
-        sh setup.sh
+      run: bash ./setup.sh
     - name: Cypress tests
       uses: cypress-io/github-action@v7.4.10
       with:

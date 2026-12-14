@@ -1,5 +1,5 @@
 const usage = `
-mongosh /tmp/fixtures/migrations/migrate-add-decisions.js
+mongosh /tmp/database/migrations/migrate-add-decisions.js
     Script Options:
         help: if true print this help message
     
@@ -7,9 +7,9 @@ mongosh /tmp/fixtures/migrations/migrate-add-decisions.js
     
     Example: 
     
-    mongosh --host localhost --port 27017 --eval "var help=true;" /tmp/fixtures/migrations/migrate-add-decisions.js
+    mongosh --host localhost --port 27017 --eval "var help=true;" /tmp/database/migrations/migrate-add-decisions.js
     
-    docker exec -it <rosalution_db_container> mongosh /tmp/fixtures/migrations/migrate-add-decisions.js
+    docker exec -it <rosalution_db_container> mongosh /tmp/database/migrations/migrate-add-decisions.js
 `
 
 if (help === true) {
@@ -26,6 +26,12 @@ if (typeof databaseName === 'undefined') {
 
 db = db.getSiblingDB(databaseName);
 
+const acmgRowsToBrief = [
+  'ACMG Classification',
+  'ACMG Classification Criteria',
+  'ACMG Criteria To Add'
+]
+
 try {
   const analyses = db.analyses.find();
   analyses.forEach(element => {
@@ -34,13 +40,15 @@ try {
     // Add Decision Section to Brief 
     const briefSection = element.sections.find( section => section.header === 'Brief');
 
-    if( !briefSection.content.find(row => row.field === 'Decision') ) {
-      briefSection.content.push({
-        'type': 'section-text',
-        'field': 'Decision',
-        value: [],
-      });
-    };
+    acmgRowsToBrief.forEach(newRow => {
+      if( !briefSection.content.find(row => row.field === newRow) ) {
+        briefSection.content.push({
+          'type': 'section-text',
+          'field': newRow,
+          value: [],
+        });
+      };
+    });
 
     db.analyses.updateOne(
       {'_id': element._id},

@@ -1,5 +1,5 @@
 const usage = `
-mongosh --eval 'var cpamAnalysis="";var modelSystem=""' /tmp/fixtures/migrations/migrate-insert-animal-model-systems.js
+mongosh --eval 'var cpamAnalysis="";var modelSystem=""' /tmp/administration/insert-animal-model-systems.js
 
     Script Options:
         help : Bool : Optional
@@ -16,9 +16,9 @@ mongosh --eval 'var cpamAnalysis="";var modelSystem=""' /tmp/fixtures/migrations
 
     Example:
 
-    mongosh --host localhost --port 27017 --eval 'var help=True;' /tmp/fixtures/migrations/migrate-insert-animal-model-systems.js
+    mongosh --host localhost --port 27017 --eval 'var help=True;' /tmp/administration/insert-animal-model-systems.js
 
-    docker exec -it <rosalution_db_container> mongosh --eval 'var cpamAnalysis="CPAM0002";var modelSystem="Mus musculus (Mouse) Model System"' /tmp/fixtures/migrations/migrate-insert-animal-model-systems.js
+    docker exec -it <rosalution_db_container> mongosh --eval 'var cpamAnalysis="CPAM0002";var modelSystem="Mus musculus (Mouse) Model System"' /tmp/administration/insert-animal-model-systems.js
 `
 
 if (help === true) {
@@ -112,14 +112,23 @@ try {
     var index = 0;
 
     for(section in analysis.sections) {
-        if(analysis.sections[section].header == 'Pedigree') {
+        if(analysis.sections[section].header == modelSystem) {
+            print(`Model system '${modelSystem}' section already exists analysis...`)
+            print(`Success! Done.`)
+            quit(0)
+        }
+    }
+
+    for(section in analysis.sections) {
+        if(analysis.sections[section].header == 'Model Goals') {
             index = section
             break;
         }
     }
 
     print(`Inserting '${modelSystem}' section into the analysis...`)
-    analysis.sections.splice(index, 0, animalModelSystemSection)
+    indexAfterModelGoalsSection=index+1
+    analysis.sections.splice(indexAfterModelGoalsSection, 0, animalModelSystemSection)
 
     print(`Writing to mongodb...`)
     db.analyses.updateOne({'_id': analysis._id}, {'$set': analysis})
@@ -128,6 +137,8 @@ try {
 } catch(e) {
     console.log(e.stack);
     console.log(usage);
+    console.log(`To run again...`)
+    console.log(`docker exec -it <rosalution_db_container> mongosh --eval 'var cpamAnalysis="${cpamAnalysis}";var modelSystem="${modelSystem}"' /tmp/administration/insert-animal-model-systems.js`)
     quit(1);
 }
 
