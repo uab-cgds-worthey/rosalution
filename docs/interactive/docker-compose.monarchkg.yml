@@ -1,0 +1,23 @@
+services:
+  monarch:
+    image: neo4j:2026.11.0-community-trixie
+    volumes:
+        - .monarchkg-neo4j/logs:/logs
+        - .monarchkg-neo4j/conf:/conf
+        - .monarchkg-neo4j/data:/data
+        - .monarchkg-neo4j/plugins:/plugins
+        - .monarchkg-neo4j/dump:/backups
+        - .monarchkg-neo4j/init-scripts:/opt/init
+    environment:
+        - NEO4J_AUTH=none
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    restart: always
+    pre_start:
+      - command: ["/opt/init/load-database.sh", "database", "load", "--from-path=/backups", "--verbose", "neo4j"]
+      - command: ["/opt/init/migrate-database.sh", "database", "migrate", "neo4j"]
+
+networks:
+  rosalution-network:
+    name: rosalution-network
