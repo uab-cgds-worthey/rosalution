@@ -99,3 +99,15 @@ yarn.lock
 
 #uv python
 .python-version
+docs/interactive/plots*
+docs/interactive/*.html
+docs/interactive/*.png
+
+#neo4j dumps
+*neo4j*.dump
+*.monarchkg-neo4j/data
+*.monarchkg-neo4j/dump
+*.monarchkg-neo4j/logs
+*.monarchkg-neo4j/plugins
+
+**/*.venv

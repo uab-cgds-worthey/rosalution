@@ -8,11 +8,13 @@
 - Users with Edit permissions can attach and update additional external resource links on an analysis; such as
   Microsoft OneDrive, Varsome sample, and a Wrike task. These new analysis attachable links are available alongside the
   existing PhenoTips and Monday.com attachment links.
+- Added Jupyter notebooks in `docs/interactive` for retrieving and analyzing Rosalution data to interactively explore
+  enriching rosalution data with other tooling such as Monarch Initiatives knowledge graph and Diopt's REST API.
 
 ### Chores
 
-- Pymongo Async Client and ROSALUTION_KEY mangement migrated to FastAPI's lifepsan function to manage the resources
-  explicitely for the duration of the backend service's lifecycle.
+- Pymongo Async Client and ROSALUTION_KEY management migrated to FastAPI's lifespan function to manage the resources
+  explicitly for the duration of the backend service's lifecycle.
 - Lazy loading frontend views to dynamically import a frontend view only when the frontend client requests it.
 - Created a useAuth composable to simplify integrating the auth store into components and views.
 - Migrate backend Pymongo API client to Pymongo AsyncClient API client; subsequently, all database method calls are
@@ -20,8 +22,8 @@
 - Backend integration now connects to a live mongodb container manged by the integration test harness; uses
   live database connection to simplify the complexity of interacting with the async mongodb client.
     - Integration tests' live mongodb instance is instantiated as a single node replicate set to support rolling back
-      transactions to more efficiently reset database state fixtures inbetween tests.
-- New re-annotate system test to streamline testting re-annotation for analyses.
+      transactions to more efficiently reset database state fixtures in between tests.
+- New re-annotate system test to streamline testing re-annotation for analyses.
 - Bump all backend python-package dependencies to their latest supported versions for framework improvements and
   security vulnerability resolutions.
     - FastApi updates include improvements for performance of speed and memory efficiency.
@@ -62,7 +64,7 @@
 
 - REST API Benchmarking with [Grafana Lab's k6](https://k6.io/) and Python stack profiler [PyInstrument](https://pyinstrument.readthedocs.io/en/stable/)
 - FastAPI version uptick to `0.128.0` to incorporate performance improvements to framework
-- Local deployemnt Traefik reverse proxy to `3.6.8` for compatability with most recent versions of Docker Desktop
+- Local deployment Traefik reverse proxy to `3.6.8` for compatibility with most recent versions of Docker Desktop
 - `vuejs-test-utils` package version uptick to `2.4.6` remove the packages invalid warnings regarding Vue3
   transition components
 
@@ -93,7 +95,7 @@
 ### Features
 
 - Files, links, and existing attachments are attachable to discussion replies within a discussion post thread
-- Content for discusion posts and replies support new lines for multiline content
+- Content for discussion posts and replies support new lines for multiline content
 - Soft delete support for posts that have threads. A deleted post placeholder rendered when a post with a thread is
   deleted.  The deleted post author, content, and attachments are deleted.
 - Rosalution page titles reflect the name of the analysis being viewed.  Annotation pages include the analysis' name
@@ -131,7 +133,7 @@
 
 - Action menu on an analysis' landing page renders as expected when navigating using the 'backwards navigation'
   button in a browser.
-- Titles of attachments on discussions now use elipses when the attachment titles are too long to fit on the row.
+- Titles of attachments on discussions now use ellipses when the attachment titles are too long to fit on the row.
   Full attachment name is visible by hovering over the attachment with a mouse.
 
 ### Chores
