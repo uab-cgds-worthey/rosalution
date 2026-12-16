@@ -11,12 +11,12 @@ Investigative work to derive features for a model recommendation algorithm for R
 Optional
 
 - Visual Studio Code
-  - Python Extension
-  - Jupyter Extension
+    - Python Extension
+    - Jupyter Extension
 
 ## Configuration
 
-The notebooks requires the following environment variables to connect, authenticate, and request data from a 
+The notebooks requires the following environment variables to connect, authenticate, and request data from a
 Rosalution installation and Monarch Knowledge Graph deployed via Neo4j:
 
 - `ROSALUTION_BASE_URL`
@@ -31,6 +31,7 @@ Client ID and SECRET.
 By default, the MONARCH_NEO4J_URI points to the Monarch Initiative's public Neo4j deployment.
 
 Example `{project-root}/.env`
+
 ```text
 ROSALUTION_BASE_URL=https://local.rosalution.cgds/rosalution
 ROSALUTION_CLIENT_ID=your-client-id
@@ -63,22 +64,21 @@ of the knowledge graph from `cgdslts` long term storage remote using rclone.
 docker compose -f docker-compose.monarchkg.yml up -d
 ```
 
-This makes the deployment available from http://local.monarchkg.monarch:7687 with default login parameters.
+This makes the deployment available from `http://local.monarchkg.monarch:7687` with default login parameters.
 
-
-## Running the Notebooks 
+## Running the Notebooks
 
 There are two methods to interact and develop with the Jupyter notebooks; either in a terminal or in visual studio code.
 
 ### Running notebooks in visual studio code
 
 1. Ensure the Python and Jupyter extensions are installed.
-3. Create a `.env` file in the the workspace root and populate the required variables above.
-4. Open the notebook (`.ipynb`) file.
-  4.a. If opening in visual studio code the first time, it will prompt you to ask to include the .env file within
+2. Create a `.env` file in the the workspace root and populate the required variables above.
+3. Open the notebook (`.ipynb`) file.
+  3.a. If opening in visual studio code the first time, it will prompt you to ask to include the .env file within
        the workspace.  You will need to select the 'yes' option in order for the notebook to load the environment
        variables needed to authenticate with Rosalution.
-5. Use the kernel picker in the top right corner in visual studio code to choose Jupyter Notebook kernel that
+4. Use the kernel picker in the top right corner in visual studio code to choose Jupyter Notebook kernel that
    `uv` created.  It should be `rosalution-notebooks in {project-root}/docs/interactive/.env/bin/python`. See
    [Visual Studio Code Jupyter Kernel Management documentation](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)
    and [Using uv with Jupyter](https://docs.astral.sh/uv/guides/integration/jupyter/#using-uv-with-jupyter)
@@ -89,11 +89,11 @@ There are two methods to interact and develop with the Jupyter notebooks; either
 > by default.  Use the following key-binding 'CMD + SHIFT + .' to show hidden directories in order to select
 > `.venv/bin/python` as your interpreter.
 
-###  Running notebook in terminal
+### Running notebook in terminal
 
 1. Make expected environment variables available within the terminal. This can either be done with sourcing the terminal
    session with the `rosalutionrc.sh` script or by creating a `.env` file within the project root to instruct uv to use.
-   
+
    ```bash
    source rosalutionrc.sh
    ```
@@ -110,7 +110,8 @@ There are two methods to interact and develop with the Jupyter notebooks; either
 
 ### Inside VSCode
 
-Run the following command ( CMD + p ), Type ">" to start a command in vscode, then type "Developer: Toggle Developer Tools".  this will only a developer tools console to the right and you can see the same sort of dev tools as would in a chrome web browser.
+Run the following command ( CMD + p ), Type ">" to start a command in vscode, then type "Developer: Toggle Developer Tools".
+This will open a developer tools console to the right and the same dev tools are available as in a chrome web browser.
 
 ### In Browser
 
@@ -118,7 +119,8 @@ Inspect the page and view developer tools console as done when inspecting fronte
 
 ## Running Unit Tests
 
-Some of the utilities/wrappers have unit tests to simplify running the code outside of the jupyter notebook. From the `<project root>/docs/interactive` directory run the following
+Some of the utilities/wrappers have unit tests to simplify running the code outside of the jupyter notebook.
+From the `<project root>/docs/interactive` directory run the following
 
 ```shell
 uv run pytest -s notebooks/tests
