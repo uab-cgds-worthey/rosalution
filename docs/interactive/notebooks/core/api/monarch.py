@@ -1,9 +1,11 @@
+import os
+
 from neo4j import GraphDatabase
 
 from .rosalution import Rosalution
 
 class MonarchKnowledgeGraph:
-    uri = "neo4j+s://neo4j.monarchinitiative.org:7687"
+    uri = os.environ.get('MONARCH_NEO4J_URI', "neo4j+s://neo4j.monarchinitiative.org:7687")
     auth= ("", "")
     upheno_terms_systems = [
         "UPHENO:0002964",
@@ -111,11 +113,11 @@ class MonarchKnowledgeGraph:
                 MATCH (g:`biolink:Gene` {id: $hgncId})-[relationship:`biolink:orthologous_to`]-(g2:`biolink:Gene`)
                 -[p_relationship:`biolink:expressed_in`]->(t)-[:`biolink:subclass_of`]-(anatomy {namespace: "UBERON"})
                 WHERE NOT g2.namespace IN ["PomBase", "FB", "SGD", "NCBIGene"]
-                RETURN DISTINCT g2.namespace as orthologous_gene_namesapce, g2.id as orthologous_gene_id, g2.name as orthologous_gene_name, t.namespace as tissue_namespace, t.name as tissue_name, COLLECT(DISTINCT anatomy.name) as anatomy
+                RETURN DISTINCT g2.namespace as orthologous_gene_namespace, g2.id as orthologous_gene_id, g2.name as orthologous_gene_name, t.namespace as tissue_namespace, t.name as tissue_name, COLLECT(DISTINCT anatomy.name) as anatomy
             """, hgncId=gene_hgnc_id, database_="neo4j")
             data = {}
             for record in result.records:
-                key = (record["orthologous_gene_namesapce"], record["orthologous_gene_id"], record["orthologous_gene_name"])
+                key = (record["orthologous_gene_namespace"], record["orthologous_gene_id"], record["orthologous_gene_name"])
                 
                 entry = {(record["tissue_namespace"], record["tissue_name"]): record["anatomy"]};
                 data.setdefault(key, []).append(entry)
