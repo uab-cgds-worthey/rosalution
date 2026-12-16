@@ -86,8 +86,11 @@ There are two methods to interact and develop with the Jupyter notebooks; either
 
 > **Important note**  
 > On MacOS, when using the file explorer to select the interpreter, hidden directories are not shown
-> by default.  Use the following key-binding 'CMD + SHIFT + .' to show hidden directories in order to select
-> `.venv/bin/python` as your interpreter.
+> by default. Use the following key-binding 'CMD + SHIFT + .' to show hidden directories in order to select
+> `.venv/bin/python` as your interpreter. Also, sometimes when using `finder` on MacOS to select the `uv`
+> virtual environment it will resolve the symbolic links to their targeted absolute paths instead
+> of using the virtual environments path.  Avoid this by typing in the absolute path to the python
+> interpreter within the `uv` virtual environment path in `.venv/bin/python`.
 
 ### Running notebook in terminal
 
